@@ -44,6 +44,7 @@ struct os_action_cfg_s {
 	struct hrtimer_s *hrtimer;
 	os_counter_cfg_t *counter;
 	callback_func_t action_callback;
+	void *arg;
 };
 
 struct os_action_queue_s {
