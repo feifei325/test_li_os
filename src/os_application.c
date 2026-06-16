@@ -27,6 +27,10 @@
 #include "os_counter.h"
 #endif
 
+#if defined(CONFIG_RT_FRAMEWORK_MEMPOOL) && (CONFIG_RT_FRAMEWORK_MEMPOOL == 1)
+#include "os_mempool.h"
+#endif
+
 #define OS_START_SEC_CODE
 #include "os_memmap.h"
 
@@ -61,6 +65,11 @@ FUNC(void, OS_CODE) os_app_init(const os_app_cfg_t *const os_app_cfg_table[], Os
 #if defined(CONFIG_RT_FRAMEWORK_SCHTBL) && (CONFIG_RT_FRAMEWORK_SCHTBL == 1)
 		if ((app_cfg->scht_refs != NULL_PTR) && (app_cfg->scht_count != NULL_PTR)) {
 			os_schedule_table_init(app_cfg->scht_refs, *(app_cfg->scht_count));
+		}
+#endif
+#if defined(CONFIG_RT_FRAMEWORK_MEMPOOL) && (CONFIG_RT_FRAMEWORK_MEMPOOL == 1)
+		if ((app_cfg->mempool_refs != NULL_PTR) && (app_cfg->mempool_count != NULL_PTR)) {
+			os_mempool_init(app_cfg->mempool_refs, *(app_cfg->mempool_count));
 		}
 #endif
 		app_cfg->instance->state = APPLICATION_ACCESSIBLE;
@@ -181,6 +190,15 @@ FUNC(ApplicationType, OS_CODE) os_check_object_ownership(ObjectTypeType object_t
 			}
 			break;
 #endif /* CONFIG_RT_FRAMEWORK_SCHTBL */
+#if defined(CONFIG_RT_FRAMEWORK_MEMPOOL) && (CONFIG_RT_FRAMEWORK_MEMPOOL == 1)
+		case OBJECT_MEMPOOL:
+			if ((MemoryPoolIdType)object_id >= os_mempool_cfg_ref_table_size) {
+				break;
+			} else {
+				rv = GET_APP_CFG_BY_MEMPOOL_ID((MemoryPoolIdType)object_id)->app_id;
+			}
+			break;
+#endif /* CONFIG_RT_FRAMEWORK_MEMPOOL */
 		case OBJECT_TASK:
 			if ((TaskType)object_id >= os_task_cfg_ref_table_size) {
 				break;
