@@ -20,6 +20,9 @@
 #include "os_ipicall.h"
 #endif
 #include "os_counter.h"
+#if defined(CONFIG_RT_FRAMEWORK_ALARM) && (CONFIG_RT_FRAMEWORK_ALARM == 1)
+#include "os_alarm.h"
+#endif
 #include "os_application.h"
 #include "syslog.h"
 #include "os_core.h"
@@ -47,6 +50,9 @@ FUNC(void, OS_CODE) StartOS(void)
 #if defined(CONFIG_RT_FRAMEWORK_COUNTER) && (CONFIG_RT_FRAMEWORK_COUNTER == 1)
 	os_counter_init(os_counter_cfg_ref_table, os_counter_cfg_ref_table_size);
 	os_counter_start(os_counter_cfg_ref_table, os_counter_cfg_ref_table_size);
+#endif
+#if defined(CONFIG_RT_FRAMEWORK_ALARM) && (CONFIG_RT_FRAMEWORK_ALARM == 1)
+	os_alarm_init(os_alarm_cfg_ref_table, os_alarm_cfg_ref_table_size);
 #endif
 #if defined(CONFIG_RT_FRAMEWORK_SCHTBL) && (CONFIG_RT_FRAMEWORK_SCHTBL == 1)
 	os_schedule_table_init(os_schedtable_cfg_ref_table, os_schedtable_cfg_ref_table_size);

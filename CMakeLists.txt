@@ -31,6 +31,10 @@ if(CONFIG_RT_FRAMEWORK)
     list(APPEND CSRCS src/os_spinlock.c)
   endif()
 
+  if (CONFIG_RT_FRAMEWORK_ALARM)
+    list(APPEND CSRCS src/os_alarm.c)
+  endif()
+
   if (CONFIG_RT_FRAMEWORK_COUNTER)
     list(APPEND CSRCS src/os_counter.c)
   endif()
