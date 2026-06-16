@@ -47,6 +47,10 @@ if(CONFIG_RT_FRAMEWORK)
     list(APPEND CSRCS src/os_schedtable.c)
   endif()
 
+  if (CONFIG_RT_FRAMEWORK_MEMPOOL)
+    list(APPEND CSRCS src/os_mempool.c)
+  endif()
+
   set(INCLUDE_DIRS ${NUTTX_DIR}/sched
                    ${CMAKE_CURRENT_LIST_DIR}/src
                    ${CMAKE_CURRENT_LIST_DIR}/inc

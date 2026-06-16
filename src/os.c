@@ -20,6 +20,7 @@
 #include "os_ipicall.h"
 #endif
 #include "os_counter.h"
+#include "os_mempool.h"
 #include "os_application.h"
 #include "syslog.h"
 #include "os_core.h"
@@ -50,6 +51,9 @@ FUNC(void, OS_CODE) StartOS(void)
 #endif
 #if defined(CONFIG_RT_FRAMEWORK_SCHTBL) && (CONFIG_RT_FRAMEWORK_SCHTBL == 1)
 	os_schedule_table_init(os_schedtable_cfg_ref_table, os_schedtable_cfg_ref_table_size);
+#endif
+#if defined(CONFIG_RT_FRAMEWORK_MEMPOOL) && (CONFIG_RT_FRAMEWORK_MEMPOOL == 1)
+	os_mempool_init(os_mempool_cfg_ref_table, os_mempool_cfg_ref_table_size);
 #endif
 #endif /* CONFIG_RT_FRAMEWORK_MULTIAPP */
 
